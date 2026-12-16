@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+@theme {
+  --font-sans:
+    'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+
+  --color-canvas: hsl(0 0% 4%);
+  --color-surface-1: hsl(0 0% 8%);
+  --color-surface-2: hsl(0 0% 10%);
+  --color-surface-3: hsl(0 0% 13%);
+  --color-line: hsl(0 0% 18%);
+
+  --color-fg-primary: hsl(0 0% 98%);
+  --color-fg-secondary: hsl(0 0% 72%);
+  --color-fg-muted: hsl(0 0% 50%);
+
+  --color-brand: hsl(351 78% 47%);
+  --color-brand-press: hsl(351 78% 38%);
+  --color-brand-text: hsl(351 85% 58%);
+  --color-brand-graphic: #d81a37;
+
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-fg-primary antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-brand) 45%, transparent);
+    color: var(--color-fg-primary);
+  }
+
+  dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.72);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.society-land {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+@keyframes society-depart {
+  0% {
+    stroke: rgb(249 249 249 / 0.18);
+  }
+  4% {
+    stroke: rgb(216 26 55 / 0.7);
+  }
+  24%,
+  100% {
+    stroke: rgb(249 249 249 / 0.18);
+  }
+}
+
+@keyframes society-flow-40 {
+  0% { stroke-dashoffset: -1000; animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1); }
+  40% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  53%, 100% { stroke-dashoffset: 360; }
+}
+@keyframes society-flow-42 {
+  0% { stroke-dashoffset: -1000; animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1); }
+  42% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  55%, 100% { stroke-dashoffset: 360; }
+}
+@keyframes society-flow-45 {
+  0% { stroke-dashoffset: -1000; animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1); }
+  45% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  58%, 100% { stroke-dashoffset: 360; }
+}
+@keyframes society-flow-55 {
+  0% { stroke-dashoffset: -1000; animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1); }
+  55% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  68%, 100% { stroke-dashoffset: 360; }
+}
+@keyframes society-flow-58 {
+  0% { stroke-dashoffset: -1000; animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1); }
+  58% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  71%, 100% { stroke-dashoffset: 360; }
+}
+@keyframes society-flow-60 {
+  0% { stroke-dashoffset: -1000; animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1); }
+  60% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
+  73%, 100% { stroke-dashoffset: 360; }
+}
+
+@keyframes society-land-40 {
+  0%, 40% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+  43% { opacity: 0.9; transform: scale(1.09); }
+  61% { opacity: 0; transform: scale(1.24); stroke-width: 0.8; }
+  100% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+}
+@keyframes society-land-42 {
+  0%, 42% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+  45% { opacity: 0.9; transform: scale(1.09); }
+  63% { opacity: 0; transform: scale(1.24); stroke-width: 0.8; }
+  100% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+}
+@keyframes society-land-45 {
+  0%, 45% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+  48% { opacity: 0.9; transform: scale(1.09); }
+  66% { opacity: 0; transform: scale(1.24); stroke-width: 0.8; }
+  100% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+}
+@keyframes society-land-55 {
+  0%, 55% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+  58% { opacity: 0.9; transform: scale(1.09); }
+  76% { opacity: 0; transform: scale(1.24); stroke-width: 0.8; }
+  100% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+}
+@keyframes society-land-58 {
+  0%, 58% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+  61% { opacity: 0.9; transform: scale(1.09); }
+  79% { opacity: 0; transform: scale(1.24); stroke-width: 0.8; }
+  100% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+}
+@keyframes society-land-60 {
+  0%, 60% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+  63% { opacity: 0.9; transform: scale(1.09); }
+  81% { opacity: 0; transform: scale(1.24); stroke-width: 0.8; }
+  100% { opacity: 0; transform: scale(1.02); stroke-width: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .society-flow,
+  .society-land,
+  .society-depart {
+    animation: none !important;
+  }
+
+  .society-flow {
+    display: none;
+  }
+}
