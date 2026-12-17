@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { AnimatePresence, m } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
-import { useCaseLinks } from '../data/navigation';
-import { cn } from '../lib/cn';
-import { easeOut } from '../lib/motion';
+import { useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, m } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { useCaseLinks } from "../data/navigation";
+import { cn } from "../lib/cn";
+import { easeOut } from "../lib/motion";
 
 export default function UseCasesMenu({ linkClassName }) {
   const [open, setOpen] = useState(false);
@@ -18,17 +18,17 @@ export default function UseCasesMenu({ linkClassName }) {
       if (!wrapperRef.current?.contains(event.target)) setOpen(false);
     };
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setOpen(false);
         buttonRef.current?.focus();
       }
     };
 
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
@@ -41,7 +41,7 @@ export default function UseCasesMenu({ linkClassName }) {
       <button
         ref={buttonRef}
         type="button"
-        className={cn(linkClassName, open && 'text-fg-primary')}
+        className={cn(linkClassName, open && "text-fg-primary")}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
@@ -49,7 +49,7 @@ export default function UseCasesMenu({ linkClassName }) {
         Use Cases
         <ChevronDown
           aria-hidden="true"
-          className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')}
+          className={cn("size-3.5 transition-transform duration-200", open && "rotate-180")}
         />
       </button>
 

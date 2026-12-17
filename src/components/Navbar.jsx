@@ -12,7 +12,7 @@ import { cn } from "../lib/cn";
 import { easeOut } from "../lib/motion";
 
 const navLinkClass =
-  "flex items-center gap-1 whitespace-nowrap rounded-sm px-3 py-2 text-sm font-medium text-fg-secondary " +
+  "flex items-center gap-1 whitespace-nowrap rounded-sm px-3 py-2 text-sm font-medium text-fg-secondary cursor-pointer " +
   "transition-colors duration-150 hover:text-fg-primary focus-visible:text-fg-primary " +
   "focus-visible:outline-2 focus-visible:outline-brand";
 
