@@ -132,9 +132,11 @@ export default function RoyaltyForm() {
             </form>
             <ErrorText message={error} />
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-3">
+            <div className="mt-6 flex cursor-pointer flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-3">
               <span className="text-sm text-fg-secondary">Label, publisher or manager?</span>
-              <Button variant="outline" className="px-3 sm:px-3.5" onClick={openDemo}>
+              <Button variant="outline" className="px-3 sm:px-3.5 cursor-pointer"
+              //  onClick={openDemo}
+               >
                 Book a demo
               </Button>
             </div>
